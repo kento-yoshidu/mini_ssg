@@ -39,6 +39,7 @@ fn convert_markdown_to_html(markdown: &str, with_toc: bool) -> String {
                         id: format!("h-{count}"),
                         text: current_text.clone(),
                     });
+
                     in_heading = None;
                 },
                 _ => {},
@@ -46,12 +47,14 @@ fn convert_markdown_to_html(markdown: &str, with_toc: bool) -> String {
         }
 
         let mut toc = String::from("<nav class=\"toc\"><ul>");
+
         for h in &headings {
             toc.push_str(&format!(
                 "<li class=\"toc-{:?}\"><a href=\"#{}\">{}</a></li>",
                 h.level, h.id, h.text
             ));
         }
+
         toc.push_str("</ul></nav>");
 
         toc
@@ -60,6 +63,7 @@ fn convert_markdown_to_html(markdown: &str, with_toc: bool) -> String {
     };
 
     let mut buffer = String::new();
+
     pulldown_cmark::html::push_html(&mut buffer, events.into_iter());
 
     let back_link = if with_toc {
@@ -153,18 +157,22 @@ fn main() -> std::io::Result<()> {
     for dir in dirs.iter() {
         let md = format!("content/{dir}/index.md");
         let out = format!("dist/{dir}/index.html");
+
         build_page(&md, &out, &["../style.css", "../page.css"], true)?;
 
         // index.md 以外のファイル（画像など）を dist にコピー
         for entry in walkdir::WalkDir::new(format!("content/{dir}")) {
             let entry = entry?;
             let p = entry.path();
+
             if p.is_file() && p.file_name() != Some("index.md".as_ref()) {
                 let rel = p.strip_prefix("content").unwrap();
                 let dest = std::path::Path::new("dist").join(rel);
+
                 if let Some(parent) = dest.parent() {
                     fs::create_dir_all(parent)?;
                 }
+
                 fs::copy(p, dest)?;
             }
         }

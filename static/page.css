@@ -1,13 +1,13 @@
 .wrapper {
   display: flex;
   gap: 32px;
-  max-width: 1300px;
+  max-width: min(1420px, 80%);
   margin: 0 auto;
   padding: 64px 0 32px;
 }
 
 .toc {
-  width: 960px;
+  width: 860px;
   margin-top: 89px;
 
   ul {
@@ -94,6 +94,65 @@
     max-width: 100%;
     height: auto;
     margin: 16px 0;
+  }
+
+  details {
+    margin: 16px 0;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fafafa;
+
+    summary {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      font-weight: bold;
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-right: 2px solid #666;
+        border-bottom: 2px solid #666;
+        transform: rotate(-45deg);
+        transition: transform 0.2s;
+      }
+
+      &:hover {
+        color: #0969da;
+      }
+    }
+
+    &[open] {
+      summary {
+        border-bottom: 1px solid #ddd;
+
+        &::before {
+          transform: rotate(45deg);
+        }
+      }
+    }
+
+    > :not(summary) {
+      margin-left: 16px;
+      margin-right: 16px;
+    }
+
+    > summary + * {
+      margin-top: 12px;
+    }
+
+    > :last-child:not(summary) {
+      margin-bottom: 12px;
+    }
   }
 
   table {
